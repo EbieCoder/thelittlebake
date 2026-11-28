@@ -1046,6 +1046,13 @@
       color: var(--espresso);
     }
 
+    .schedule-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
     .mismatch-alert {
       display: none;
       margin-top: 8px;
@@ -1377,12 +1384,12 @@
     <details class="faq-item" open>
       <summary>Delivery Days, Zones &amp; Order Cutoff Lead Times <i class="fa-solid fa-chevron-down"></i></summary>
       <div class="faq-body">
-        Our online store accepts orders <strong>24/7</strong>. Because every batch is cold-rested for 24 hours and baked fresh to order, Cape Town deliveries run via <strong>Uber Package</strong> strictly on <strong>Tuesdays and Thursdays</strong>:
+        Our online store accepts orders <strong>24/7</strong> (you can book the earliest slot or schedule up to 4 weeks ahead at checkout). Because every batch is cold-rested for 24 hours and baked fresh to order, Cape Town deliveries run via <strong>Uber Package</strong> strictly on <strong>Tuesdays and Thursdays</strong>:
         <table class="schedule-table">
           <thead>
             <tr>
               <th>Order &amp; Payment Confirmed Window</th>
-              <th>Scheduled Delivery Day</th>
+              <th>Earliest Scheduled Delivery Day</th>
             </tr>
           </thead>
           <tbody>
@@ -1566,12 +1573,12 @@
   </div>
 
   <div class="cutoff-notice">
-    <strong><i class="fa-regular fa-clock"></i> Delivery &amp; Pickup Schedule:</strong><br />
-    • <strong>Tues Delivery:</strong> Order by Mon 12:00 PM<br />
-    • <strong>Thurs Delivery:</strong> Order Mon 12:01 PM – Wed 12:00 PM<br />
+    <strong><i class="fa-regular fa-clock"></i> Delivery &amp; Pickup Schedule (Book up to 4 Weeks Ahead):</strong><br />
+    • <strong>Tues Delivery / Tafelsig Pickup:</strong> Order by Mon 12:00 PM<br />
+    • <strong>Thurs Delivery / Tafelsig Pickup:</strong> Order by Wed 12:00 PM<br />
     • <strong>Constantia Market Pickup:</strong> Sundays 10:00 AM – 3:00 PM (Order by Sat 12:00 PM)
     <div>
-      <span class="scheduled-pill" id="scheduledDateBadge">Estimated Date: Calculating...</span>
+      <span class="scheduled-pill" id="scheduledDateBadge">Selected Date: Calculating...</span>
     </div>
   </div>
 
@@ -1597,6 +1604,12 @@
         <option value="pickup_tafelsig" data-fee="0">Pickup — Tafelsig, Mitchells Plain (Free)</option>
         <option value="delivery">Uber Delivery — Cape Town Doorstep (Tues &amp; Thurs)</option>
       </select>
+    </div>
+
+    <div class="form-field">
+      <label>Preferred Delivery / Pickup Date *</label>
+      <select id="custScheduleDate" onchange="updateCartUI()"></select>
+      <p class="schedule-hint" id="scheduleDateHint">Earliest available date is selected by default—or pick a future week up to 4 weeks ahead.</p>
     </div>
 
     <div class="form-field" id="suburbField" style="display:none;">
@@ -2059,49 +2072,121 @@
   }
 
   // ==========================================
-  // SCHEDULED DISPATCH / PICKUP DATE (SAST)
+  // SCHEDULED DISPATCH / PICKUP DATE (SAST - 4 WEEKS)
   // ==========================================
-  function getNextScheduledDate(methodValue) {
+  function getAvailableScheduleSlots(methodValue) {
     const now = new Date();
     const sastString = now.toLocaleString("en-US", { timeZone: "Africa/Johannesburg" });
     const sast = new Date(sastString);
     const day = sast.getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
     const hour = sast.getHours();
 
-    const target = new Date(sast);
-    target.setHours(0, 0, 0, 0);
+    const todayStart = new Date(sast);
+    todayStart.setHours(0, 0, 0, 0);
 
+    // Start of current week (Monday) to label "This Week", "Next Week", "Week After Next", etc.
+    const daysSinceMonday = (day + 6) % 7;
+    const currentWeekMonday = new Date(todayStart);
+    currentWeekMonday.setDate(todayStart.getDate() - daysSinceMonday);
+
+    // Determine earliest valid date respecting SAST order cutoffs
+    const earliest = new Date(todayStart);
     if (methodValue === "pickup_constantia") {
       let daysUntilSunday = (7 - day) % 7;
       if (daysUntilSunday === 0 || (day === 6 && hour >= 12)) {
         daysUntilSunday += 7;
       }
-      target.setDate(target.getDate() + daysUntilSunday);
+      earliest.setDate(earliest.getDate() + daysUntilSunday);
     } else {
       if (day === 1 && hour < 12) {
-        target.setDate(target.getDate() + 1); // Tuesday
+        earliest.setDate(earliest.getDate() + 1); // Tuesday
       } else if ((day === 1 && hour >= 12) || day === 2 || (day === 3 && hour < 12)) {
         const daysUntilThu = (4 - day + 7) % 7;
-        target.setDate(target.getDate() + daysUntilThu); // Thursday
+        earliest.setDate(earliest.getDate() + daysUntilThu); // Thursday
       } else {
         const daysUntilTue = (2 - day + 7) % 7 || 7;
-        target.setDate(target.getDate() + daysUntilTue); // Next Tuesday
+        earliest.setDate(earliest.getDate() + daysUntilTue); // Next Tuesday
       }
     }
 
-    const yyyy = target.getFullYear();
-    const mm = String(target.getMonth() + 1).padStart(2, "0");
-    const dd = String(target.getDate()).padStart(2, "0");
+    const allowedDays = methodValue === "pickup_constantia" ? [0] : [2, 4];
+    const slots = [];
 
-    // Matches Baking Prep sheet format: "Tuesday, November 24, 2026"
-    const readable = target.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    });
+    // Generate all valid slots across 4 weeks (28 days) starting from earliest valid date
+    for (let offset = 0; offset < 28; offset++) {
+      const candidate = new Date(earliest);
+      candidate.setDate(earliest.getDate() + offset);
+      if (!allowedDays.includes(candidate.getDay())) continue;
 
-    return { iso: `${yyyy}-${mm}-${dd}`, readable };
+      const yyyy = candidate.getFullYear();
+      const mm = String(candidate.getMonth() + 1).padStart(2, "0");
+      const dd = String(candidate.getDate()).padStart(2, "0");
+      const iso = `${yyyy}-${mm}-${dd}`;
+
+      // Matches Baking Prep sheet & Brevo receipt format: "Tuesday, December 1, 2026"
+      const readable = candidate.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      const candDaysSinceMonday = (candidate.getDay() + 6) % 7;
+      const candWeekMonday = new Date(candidate);
+      candWeekMonday.setDate(candidate.getDate() - candDaysSinceMonday);
+      const weekDiff = Math.round((candWeekMonday - currentWeekMonday) / (7 * 24 * 60 * 60 * 1000));
+
+      let weekTag = "";
+      if (weekDiff === 0) weekTag = "This Week";
+      else if (weekDiff === 1) weekTag = "Next Week";
+      else if (weekDiff === 2) weekTag = "Week After Next";
+      else weekTag = `In ${weekDiff} Weeks`;
+
+      const shortDate = candidate.toLocaleDateString("en-ZA", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+
+      const slotSuffix = methodValue === "pickup_constantia" ? " • 10am–3pm" : "";
+
+      slots.push({
+        iso,
+        readable,
+        label: `${shortDate} (${weekTag})${slotSuffix}`
+      });
+    }
+
+    return slots;
+  }
+
+  function syncScheduleDropdown(methodValue) {
+    const dateSel = document.getElementById("custScheduleDate");
+    const slots = getAvailableScheduleSlots(methodValue);
+    const previousIso = dateSel.value;
+
+    dateSel.innerHTML = slots
+      .map(s => `<option value="${s.iso}" data-readable="${s.readable}">${s.label}</option>`)
+      .join("");
+
+    // Preserve customer's chosen date if still valid under the selected method (e.g. Tafelsig <-> Delivery)
+    if (previousIso && slots.some(s => s.iso === previousIso)) {
+      dateSel.value = previousIso;
+    }
+
+    const activeOpt = dateSel.options[dateSel.selectedIndex];
+    const selectedIso = activeOpt ? activeOpt.value : slots[0].iso;
+    const selectedReadable = activeOpt ? activeOpt.getAttribute("data-readable") : slots[0].readable;
+
+    const hintEl = document.getElementById("scheduleDateHint");
+    if (hintEl) {
+      hintEl.textContent = methodValue === "pickup_constantia"
+        ? "Select any upcoming Sunday Market date up to 4 weeks ahead."
+        : "Select any upcoming Tuesday or Thursday up to 4 weeks ahead.";
+    }
+
+    return { iso: selectedIso, readable: selectedReadable };
   }
 
   // ==========================================
@@ -2230,8 +2315,8 @@
     addrField.style.display = isDelivery ? "block" : "none";
     addrInput.required = isDelivery;
 
-    const sched = getNextScheduledDate(sel.value);
-    document.getElementById("scheduledDateBadge").textContent = `Scheduled Date: ${sched.readable}`;
+    const sched = syncScheduleDropdown(sel.value);
+    document.getElementById("scheduledDateBadge").textContent = `Selected Date: ${sched.readable}`;
 
     const suburbOpt = suburbSel.options[suburbSel.selectedIndex];
     const baseFee = isDelivery ? (Number(suburbOpt.getAttribute("data-fee")) || 0) : 0;
