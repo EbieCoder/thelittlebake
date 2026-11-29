@@ -497,12 +497,26 @@
       box-shadow: 0 2px 6px rgba(30, 18, 13, 0.1);
     }
 
+    .box-in-cart-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-bg);
+      color: var(--sage);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
     .cookie-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-top: 12px;
       border-top: 1px solid var(--border);
+      gap: 8px;
     }
 
     .price-stack {
@@ -528,16 +542,28 @@
       background: var(--espresso);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       cursor: pointer;
       transition: background 0.2s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-add:hover {
       background: var(--caramel);
+    }
+
+    .btn-add.pick-btn {
+      background: var(--caramel);
+    }
+
+    .btn-add.pick-btn:hover {
+      background: var(--caramel-dark);
     }
 
     .qty-control {
@@ -573,6 +599,164 @@
       min-width: 20px;
       text-align: center;
       font-size: 0.92rem;
+    }
+
+    /* BOX FLAVOR PICKER MODAL (MOBILE BOTTOM SHEET / DESKTOP MODAL) */
+    .picker-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 18, 13, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 250;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .picker-overlay.active {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .picker-overlay {
+        align-items: center;
+        padding: 18px;
+      }
+    }
+
+    .picker-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90dvh;
+      border-radius: 26px 26px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+      animation: sheetUp 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .picker-sheet {
+        border-radius: var(--radius-lg);
+        max-height: 86vh;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .picker-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .picker-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .picker-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--espresso);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .picker-counter-pill.complete {
+      background: var(--sage);
+    }
+
+    .autofill-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--espresso);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .autofill-btn:hover {
+      border-color: var(--caramel);
+      color: var(--caramel);
+    }
+
+    .picker-body {
+      padding: 14px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .locked-classics-banner {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--espresso);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .flavor-pick-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .flavor-pick-row:last-child {
+      border-bottom: none;
+    }
+
+    .flavor-pick-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .flavor-pick-info img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .flavor-pick-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--espresso);
+    }
+
+    .flavor-pick-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .picker-footer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: #fff;
     }
 
     /* STORY PAGE */
@@ -955,7 +1139,7 @@
       max-width: 480px;
       background: #fff;
       z-index: 201;
-      padding: 26px 22px;
+      padding: 24px 20px;
       overflow-y: auto;
       transform: translateX(100%);
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -969,10 +1153,10 @@
     .free-ship-banner {
       background: var(--bg-alt);
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.83rem;
-      margin: 14px 0;
+      font-size: 0.82rem;
+      margin: 12px 0;
     }
 
     .free-ship-banner.unlocked {
@@ -986,7 +1170,7 @@
       height: 6px;
       background: #dfd5c8;
       border-radius: 99px;
-      margin-top: 8px;
+      margin-top: 7px;
       overflow: hidden;
     }
 
@@ -1001,10 +1185,10 @@
       background: #FFF8EB;
       border: 1px solid #F3D9A4;
       color: #5C3D0E;
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 12px;
-      font-size: 0.78rem;
-      line-height: 1.5;
+      font-size: 0.77rem;
+      line-height: 1.48;
       margin-bottom: 14px;
     }
 
@@ -1015,17 +1199,17 @@
       color: #fff;
       padding: 4px 10px;
       border-radius: 99px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
     }
 
     .form-field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .form-field label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--muted);
@@ -1037,7 +1221,7 @@
     .form-field select,
     .form-field textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -1049,7 +1233,7 @@
     .schedule-hint {
       font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 4px;
       line-height: 1.4;
     }
 
@@ -1066,17 +1250,23 @@
       line-height: 1.45;
     }
 
+    .mismatch-alert.restricted {
+      background: #FEF2F2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+
     .pay-btn {
       width: 100%;
       background: var(--caramel);
       color: #fff;
       border: none;
-      padding: 16px;
+      padding: 15px;
       border-radius: 14px;
       font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 8px;
       transition: background 0.2s;
     }
 
@@ -1204,7 +1394,7 @@
         “Seeing a customer take that first warm bite at the market—when the crisp edge gives way to a molten center—is the entire reason we bake.”
       </div>
       <p style="color:var(--muted); line-height:1.72;">
-        What began as boxes shared with family, friends, and neighbours in Tafelsig quickly grew into a weekly Sunday ritual under the oaks at <strong>Constantia’s Under the Tree Market (10:00 AM – 3:00 PM)</strong>, and now delivers straight to homes and offices across Cape Town every Tuesday and Thursday.
+        What began as boxes shared with family, friends, and neighbours in Mitchells Plain quickly grew into a weekly Sunday ritual under the oaks at <strong>Constantia’s Under the Tree Market (10:00 AM – 3:00 PM)</strong>, and now delivers straight to homes and offices across Cape Town every Tuesday and Thursday.
       </p>
     </div>
   </div>
@@ -1333,7 +1523,7 @@
         <ul>
           <li><strong>No Minimum Order:</strong> You can order as little as a single 100g cookie for pickup or delivery.</li>
           <li><strong>Bundle Savings:</strong> Every 6-pack box saves <strong>R10</strong> and every 12-pack box saves <strong>R30</strong> compared to single-cookie prices.</li>
-          <li><strong>Free Delivery Threshold:</strong> Cart subtotals of <strong>R300 or more</strong> automatically qualify for free Cape Town doorstep delivery.</li>
+          <li><strong>Free Delivery Threshold:</strong> Cart subtotals of <strong>R300 or more</strong> automatically qualify for free Cape Town doorstep delivery across covered suburbs.</li>
           <li><strong>Large / Corporate / Event Orders (24+ Cookies):</strong> For office platters, gifting, or events requiring 24 or more cookies, please place your order at least <strong>48 hours prior</strong> to your required Tuesday or Thursday dispatch, or email <a href="mailto:orders@thelittlebake.co.za" style="color:var(--caramel); font-weight:700;">orders@thelittlebake.co.za</a> for custom scheduling.</li>
         </ul>
       </div>
@@ -1408,7 +1598,7 @@
           </tbody>
         </table>
         <p style="margin-top:10px;">
-          <strong>Delivery Rates (Under R300):</strong> Zone 1 (Mitchells Plain / Philippi) – R75 • Zone 2 (Southern &amp; Northern Suburbs) – R115 • Zone 3 (CBD / Atlantic Seaboard) – R150. <strong>Orders of R300+ ship FREE.</strong>
+          <strong>Delivery Rates (Under R300):</strong> Zone 1 (Mitchells Plain &amp; Strandfontein) – R75 • Zone 2 (Nearby Southern Suburbs, Grassy Park, Retreat, Muizenberg, Athlone, Lansdowne, Claremont &amp; Constantia) – R115 • Zone 3 (Rondebosch, Newlands, Pinelands, Goodwood, Northern Suburbs, CBD, Atlantic Seaboard &amp; West Coast) – R150. <strong>Orders of R300+ ship FREE.</strong>
         </p>
       </div>
     </details>
@@ -1421,11 +1611,11 @@
     </details>
 
     <details class="faq-item">
-      <summary>Sunday Constantia Market &amp; Tafelsig Pickups <i class="fa-solid fa-chevron-down"></i></summary>
+      <summary>Sunday Constantia Market &amp; Mitchells Plain Pickups <i class="fa-solid fa-chevron-down"></i></summary>
       <div class="faq-body">
         <ul>
           <li><strong>Constantia Market Pickup (Free):</strong> Collect pre-paid online orders every Sunday between <strong>10:00 AM and 3:00 PM</strong> at our stall at <strong>Under the Tree Market, Constantia</strong> (orders must be placed by Saturday 12:00 PM).</li>
-          <li><strong>Tafelsig Collection (Free):</strong> Collect on Tuesdays or Thursdays from 1 Gail St, Tafelsig, Mitchells Plain.</li>
+          <li><strong>Mitchells Plain Collection (Free):</strong> Collect on Tuesdays or Thursdays in <strong>Mitchells Plain</strong>. Once your order is confirmed, we will send the exact collection coordinates / address and time window via WhatsApp or email.</li>
         </ul>
       </div>
     </details>
@@ -1449,7 +1639,7 @@
       <summary>Terms &amp; Conditions of Sale, Refunds &amp; POPIA Privacy Policy <i class="fa-solid fa-chevron-down"></i></summary>
       <div class="faq-body">
         <strong>1. Merchant Identity &amp; Legal Entity:</strong><br>
-        This website (<em>thelittlebake.co.za</em>) is owned and operated by <strong>The Little Bake</strong>, a trading division of <strong>Abrahams Legacy Group (Pty) Ltd</strong> (Registration No: 2026/262704/07), registered at 1 Gail St, Tafelsig, Mitchells Plain, Cape Town, 7785, South Africa. By placing an order on this site, you agree to these Terms &amp; Conditions.<br><br>
+        This website (<em>thelittlebake.co.za</em>) is owned and operated by <strong>The Little Bake</strong>, a trading division of <strong>Abrahams Legacy Group (Pty) Ltd</strong> (Registration No: 2026/262704/07), based in <strong>Mitchells Plain, Cape Town, 7785</strong>, South Africa. By placing an order on this site, you agree to these Terms &amp; Conditions.<br><br>
 
         <strong>2. Products, Pricing &amp; Availability:</strong><br>
         All prices are listed in South African Rand (ZAR) and are inclusive of applicable charges. Because our cookies are handcrafted in small batches, individual cookie weights (approx. 100g) and fillings may exhibit slight artisanal variation. We reserve the right to update menu items, box assortments, and pricing without prior notice, though confirmed paid orders will always be honoured at the price paid.<br><br>
@@ -1461,7 +1651,7 @@
         Because dough preparation begins 24 hours prior to baking, orders may only be cancelled or modified <strong>before</strong> the applicable cutoff deadline (Monday 12:00 PM for Tuesday delivery; Wednesday 12:00 PM for Thursday delivery; Saturday 12:00 PM for Sunday market pickup). Once dough preparation or baking has commenced, orders are strictly non-refundable.<br><br>
 
         <strong>5. Delivery, Risk &amp; Failed Deliveries:</strong><br />
-        Deliveries are fulfilled across Cape Town via third-party courier (Uber Package) on Tuesdays and Thursdays. For orders under R300, customers must select the delivery suburb matching their destination address; if an incorrect suburb is selected at checkout, dispatch will be held until the delivery fee difference is settled (or the customer elects free Tafelsig/Constantia pickup). Risk of loss or damage passes to the customer upon handover to the recipient or authorized security/reception at the provided delivery address. If a delivery fails due to an incorrect address, unreachable phone number, or no one being available to receive the parcel within 10 minutes of courier arrival, the parcel will be returned to our Tafelsig kitchen for collection, or a re-delivery fee will apply.<br /><br />
+        Deliveries are fulfilled across covered Cape Town suburbs via third-party courier (Uber Package) on Tuesdays and Thursdays. For orders under R300, customers must select the delivery suburb matching their destination address; if an incorrect suburb is selected at checkout, dispatch will be held until the delivery fee difference is settled (or the customer elects free Mitchells Plain or Constantia Market pickup). Risk of loss or damage passes to the customer upon handover to the recipient or authorized security/reception at the provided delivery address. If a delivery fails due to an incorrect address, unreachable phone number, or no one being available to receive the parcel within 10 minutes of courier arrival, the parcel will be returned to our <strong>Mitchells Plain</strong> kitchen for collection (with exact collection coordinates/address sent via WhatsApp or email upon order confirmation), or a re-delivery fee will apply.<br /><br />
 
         <strong>6. Perishable Goods, Returns &amp; Dispute Resolution:</strong><br>
         In accordance with Section 16 and Section 44 of the South African Electronic Communications and Transactions Act (ECTA) and the Consumer Protection Act (CPA), perishable food products are exempt from cooling-off returns and cannot be returned or exchanged once delivered. If your order arrives damaged in transit or incorrect, please email <a href="mailto:disputes@thelittlebake.co.za" style="color:var(--caramel); font-weight:700;">disputes@thelittlebake.co.za</a> within <strong>2 hours</strong> of delivery with your order number and clear photographs so we can investigate and arrange a replacement batch or credit.<br><br>
@@ -1540,7 +1730,7 @@
 
   <div class="footer-bottom">
     <div>
-      © 2026 <strong>The Little Bake</strong> • Trading division of <strong>Abrahams Legacy Group (Pty) Ltd</strong> (Reg: 2026/262704/07) • 1 Gail St, Tafelsig, Cape Town, 7785
+      © 2026 <strong>The Little Bake</strong> • Trading division of <strong>Abrahams Legacy Group (Pty) Ltd</strong> (Reg: 2026/262704/07) • Mitchells Plain, Cape Town, 7785
     </div>
     <div>
       Secure Payments Powered by <strong>Paystack</strong>
@@ -1559,11 +1749,43 @@
   </div>
 </div>
 
+<!-- Box Flavor Picker Modal / Bottom Sheet -->
+<div class="picker-overlay" id="boxPickerModal" onclick="if (event.target === this) closeBoxPicker();">
+  <div class="picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="picker-header">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div>
+          <h3 id="pickerTitle" style="font-size:1.3rem;">Choose Your Molten Flavours</h3>
+          <p id="pickerSubtitle" style="font-size:0.8rem; color:var(--muted); margin-top:2px;"></p>
+        </div>
+        <button type="button" onclick="closeBoxPicker()" aria-label="Close Picker" style="background:#fff; border:1px solid var(--border); width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:0.95rem; flex-shrink:0;">✕</button>
+      </div>
+      <div class="picker-progress-row">
+        <span class="picker-counter-pill" id="pickerCountPill">0 / 3 Molten Selected</span>
+        <button type="button" class="autofill-btn" onclick="autoFillPopularMolten()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Popular Mix
+        </button>
+      </div>
+    </div>
+
+    <div class="picker-body">
+      <div id="pickerLockedInfo" class="locked-classics-banner" style="display:none;"></div>
+      <div id="pickerFlavorList"></div>
+    </div>
+
+    <div class="picker-footer">
+      <button type="button" class="pay-btn" id="confirmBoxPickerBtn" style="margin-top:0;" onclick="confirmBoxPicker()" disabled>
+        Select 3 More Molten Flavours
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- Checkout Drawer -->
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
 <aside class="checkout-drawer" id="checkoutDrawer">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <h2 style="font-size:1.4rem;">Your Cookie Box</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <h2 style="font-size:1.38rem;">Your Cookie Box</h2>
     <button onclick="closeDrawer()" aria-label="Close Cart" style="background:var(--bg-alt); border:none; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem;">✕</button>
   </div>
 
@@ -1573,42 +1795,42 @@
   </div>
 
   <div class="cutoff-notice">
-    <strong><i class="fa-regular fa-clock"></i> Delivery &amp; Pickup Schedule (Book up to 4 Weeks Ahead):</strong><br />
-    • <strong>Tues Delivery / Tafelsig Pickup:</strong> Order by Mon 12:00 PM<br />
-    • <strong>Thurs Delivery / Tafelsig Pickup:</strong> Order by Wed 12:00 PM<br />
-    • <strong>Constantia Market Pickup:</strong> Sundays 10:00 AM – 3:00 PM (Order by Sat 12:00 PM)
+    <strong><i class="fa-regular fa-clock"></i> Schedule &amp; Cutoffs (Book up to 4 Weeks Ahead):</strong><br />
+    • <strong>Tues / Thurs Delivery &amp; Mitchells Plain Pickup:</strong> Mon 12pm / Wed 12pm<br />
+    • <strong>Constantia Market (Sun 10am–3pm):</strong> Order by Sat 12pm<br />
+    <span style="display:block; margin-top:4px; font-size:0.73rem;">Mitchells Plain pickup coordinates/address are sent via WhatsApp or email once confirmed.</span>
     <div>
       <span class="scheduled-pill" id="scheduledDateBadge">Selected Date: Calculating...</span>
     </div>
   </div>
 
-  <div id="drawerItemsList" style="margin-bottom:16px; border-top:1px solid var(--border); padding-top:12px;"></div>
+  <div id="drawerItemsList" style="margin-bottom:14px; border-top:1px solid var(--border); padding-top:10px;"></div>
 
   <form id="checkoutForm">
     <div class="form-field">
       <label>Full Name *</label>
-      <input type="text" id="custName" required placeholder="e.g. Ayesha Abrahams" />
+      <input type="text" id="custName" required oninput="saveCheckoutFormState()" placeholder="e.g. Ayesha Abrahams" />
     </div>
     <div class="form-field">
       <label>Email Address (For Paystack Receipt) *</label>
-      <input type="email" id="custEmail" required placeholder="ayesha@example.com" />
+      <input type="email" id="custEmail" required oninput="saveCheckoutFormState()" placeholder="ayesha@example.com" />
     </div>
     <div class="form-field">
       <label>WhatsApp / Mobile Number *</label>
-      <input type="tel" id="custPhone" required placeholder="082 123 4567" />
+      <input type="tel" id="custPhone" required oninput="saveCheckoutFormState()" placeholder="082 123 4567" />
     </div>
     <div class="form-field">
       <label>Fulfilment Option *</label>
-      <select id="custMethod" onchange="updateCartUI()">
+      <select id="custMethod" onchange="onMethodChange()">
         <option value="pickup_constantia" data-fee="0">Pickup — Constantia Sunday Market 10am–3pm (Free)</option>
-        <option value="pickup_tafelsig" data-fee="0">Pickup — Tafelsig, Mitchells Plain (Free)</option>
+        <option value="pickup_mitchells_plain" data-fee="0">Pickup — Mitchells Plain (Free)</option>
         <option value="delivery">Uber Delivery — Cape Town Doorstep (Tues &amp; Thurs)</option>
       </select>
     </div>
 
     <div class="form-field">
       <label>Preferred Delivery / Pickup Date *</label>
-      <select id="custScheduleDate" onchange="updateCartUI()"></select>
+      <select id="custScheduleDate" onchange="onScheduleDateChange()"></select>
       <p class="schedule-hint" id="scheduleDateHint">Earliest available date is selected by default—or pick a future week up to 4 weeks ahead.</p>
     </div>
 
@@ -1616,24 +1838,23 @@
       <label>Select Delivery Suburb / Area *</label>
       <select id="custSuburb" onchange="onSuburbChange()">
         <option value="" data-fee="0">-- Choose your Cape Town suburb --</option>
-        <optgroup label="Zone 1 — Mitchells Plain &amp; Philippi (R75)">
-          <option value="Mitchells Plain (Beacon Valley / Eastridge / Lentegeur / Portlands / Rocklands / Tafelsig / Westridge / Woodlands)" data-fee="75">Mitchells Plain (All Areas) — R75</option>
+        <optgroup label="Zone 1 — Mitchells Plain &amp; Strandfontein (R75)">
+          <option value="Mitchells Plain (Beacon Valley / Eastridge / Lentegeur / Portlands / Rocklands / Westridge / Woodlands)" data-fee="75">Mitchells Plain (All Areas) — R75</option>
           <option value="Strandfontein / Colorado / Weltevreden Valley" data-fee="75">Strandfontein / Colorado / Weltevreden — R75</option>
-          <option value="Philippi / Mandalay" data-fee="75">Philippi / Mandalay — R75</option>
         </optgroup>
-        <optgroup label="Zone 2 — Southern &amp; Northern Suburbs (R115)">
+        <optgroup label="Zone 2 — Nearby Southern Suburbs &amp; Cape Flats (R115)">
+          <option value="Grassy Park / Lotus River / Zeekoevlei / Pelican Park" data-fee="115">Grassy Park / Lotus River / Pelican Park — R115</option>
+          <option value="Diep River / Retreat / Steenberg / Muizenberg / Kalk Bay / Fish Hoek" data-fee="115">Retreat / Steenberg / Muizenberg / Kalk Bay / Fish Hoek — R115</option>
           <option value="Athlone / Crawford / Rylands / Gatesville / Hatfield" data-fee="115">Athlone / Crawford / Rylands / Gatesville — R115</option>
           <option value="Lansdowne / Kenwyn / Wetton / Ottery" data-fee="115">Lansdowne / Kenwyn / Wetton / Ottery — R115</option>
-          <option value="Grassy Park / Lotus River / Zeekoevlei / Pelican Park" data-fee="115">Grassy Park / Lotus River / Pelican Park — R115</option>
-          <option value="Rondebosch / Rosebank / Mowbray / Newlands" data-fee="115">Rondebosch / Rosebank / Mowbray / Newlands — R115</option>
           <option value="Claremont / Kenilworth / Wynberg / Plumstead" data-fee="115">Claremont / Kenilworth / Wynberg / Plumstead — R115</option>
           <option value="Constantia / Bishopscourt / Tokai / Bergvliet / Meadowridge" data-fee="115">Constantia / Tokai / Bergvliet / Meadowridge — R115</option>
-          <option value="Diep River / Retreat / Steenberg / Muizenberg / Kalk Bay / Fish Hoek" data-fee="115">Diep River / Retreat / Muizenberg / Fish Hoek — R115</option>
-          <option value="Pinelands / Thornton / Maitland / Kensington" data-fee="115">Pinelands / Thornton / Maitland — R115</option>
-          <option value="Goodwood / Edgemead / Monte Vista / Plattekloof / Panorama" data-fee="115">Goodwood / Edgemead / Plattekloof / Panorama — R115</option>
-          <option value="Parow / Bellville / Durbanville / Brackenfell / Kuils River" data-fee="115">Parow / Bellville / Durbanville / Brackenfell — R115</option>
         </optgroup>
-        <optgroup label="Zone 3 — CBD, Atlantic Seaboard &amp; West Coast (R150)">
+        <optgroup label="Zone 3 — Upper Southern, Northern Suburbs, CBD &amp; West Coast (R150)">
+          <option value="Rondebosch / Rosebank / Mowbray / Newlands" data-fee="150">Rondebosch / Rosebank / Mowbray / Newlands — R150</option>
+          <option value="Pinelands / Thornton / Maitland / Kensington" data-fee="150">Pinelands / Thornton / Maitland — R150</option>
+          <option value="Goodwood / Edgemead / Monte Vista / Plattekloof / Panorama" data-fee="150">Goodwood / Edgemead / Plattekloof / Panorama — R150</option>
+          <option value="Parow / Bellville / Durbanville / Brackenfell / Kuils River" data-fee="150">Parow / Bellville / Durbanville / Brackenfell / Kuils River — R150</option>
           <option value="Observatory / Salt River / Woodstock" data-fee="150">Observatory / Salt River / Woodstock — R150</option>
           <option value="Cape Town CBD / Gardens / Tamboerskloof / Oranjezicht / Vredehoek" data-fee="150">Cape Town CBD / City Bowl / Gardens — R150</option>
           <option value="Green Point / Sea Point / Three Anchor Bay / Mouille Point / Fresnaye" data-fee="150">Green Point / Sea Point / Mouille Point — R150</option>
@@ -1644,17 +1865,17 @@
     </div>
 
     <div class="form-field" id="addrField" style="display:none;">
-      <label>House Number &amp; Street Name *</label>
-      <input type="text" id="custAddress" oninput="checkAddressMismatch()" placeholder="e.g. 14 Main Road (or Complex / Unit Name)" />
+      <label>Street Address, Suburb &amp; Postal Code *</label>
+      <input type="text" id="custAddress" oninput="onAddressInput()" placeholder="e.g. 14 Main Road, Claremont, 7708" />
       <div id="addrMismatchAlert" class="mismatch-alert"></div>
     </div>
 
     <div class="form-field">
-      <label>Box Flavor Preferences / Gift Note</label>
-      <textarea id="custNotes" rows="2" placeholder="If ordering a Mixed or Premium Box, list any specific molten/classic flavor preferences here..."></textarea>
+      <label>Gift / Delivery Note (Optional)</label>
+      <textarea id="custNotes" rows="2" oninput="saveCheckoutFormState()" placeholder="Add a short gift card message or gate/intercom instructions..."></textarea>
     </div>
 
-    <div id="totalsBreakdown" style="background:var(--bg); padding:14px; border-radius:12px; border:1px solid var(--border); font-size:0.9rem; margin-bottom:12px;"></div>
+    <div id="totalsBreakdown" style="background:var(--bg); padding:13px; border-radius:12px; border:1px solid var(--border); font-size:0.89rem; margin-bottom:10px;"></div>
 
     <button type="submit" class="pay-btn" id="payNowBtn" disabled>
       <i class="fa-solid fa-lock"></i> <span id="payBtnText">Add Items to Checkout</span>
@@ -1673,7 +1894,7 @@
     </div>
     <h2 style="font-size:1.65rem; margin-bottom:8px;">Order Confirmed!</h2>
     <p style="color:var(--muted); font-size:0.9rem; line-height:1.55;">
-      Thank you for supporting <strong>The Little Bake</strong>. Your Paystack payment succeeded and your order has entered our baking schedule.
+      Thank you for supporting <strong>The Little Bake</strong>. Your Paystack payment succeeded and your order has entered our baking schedule. For collection orders, we will send the exact coordinates / address via WhatsApp or email after order confirmation.
     </p>
     <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:14px; margin:16px 0; font-size:0.84rem; text-align:left; line-height:1.6;">
       <div><strong>Order Reference:</strong> <span id="modalRef"></span></div>
@@ -1691,11 +1912,15 @@
 
 <script>
   // ==========================================
-  // CONFIGURATION
+  // CONFIGURATION & STORAGE KEYS
   // ==========================================
   const PAYSTACK_PUBLIC_KEY = "pk_live_e1e8a5db431e7724af1728e7c7bf9546c99cbfad";
   const REVIEWS_WORKER_URL = "https://littlebake-reviews.shakespearespalace.workers.dev";
   const FREE_SHIP_MIN = 300;
+  const STORAGE_KEYS = {
+    CART: "tlb_cart_state_v1",
+    FORM: "tlb_checkout_form_v1"
+  };
 
   // Box Variant State (6 or 12)
   const boxVariantState = {
@@ -1718,7 +1943,9 @@
           oldPrice: 210,
           savings: 10,
           weight: "600g • Save R10",
-          desc: "2 Classic Choc Chip, 2 Funfetti & 2 Banana Pudding cookies packed in our windowed gift box."
+          customizableMolten: 0,
+          fixedSummary: "2x Classic Choc Chip, 2x Funfetti, 2x Banana Pudding",
+          desc: "Fixed classic trio: 2 Classic Choc Chip, 2 Funfetti & 2 Banana Pudding cookies in a windowed gift box."
         },
         12: {
           sku: "The Classic Box (12)",
@@ -1726,7 +1953,9 @@
           oldPrice: 420,
           savings: 30,
           weight: "1.2kg • Free Delivery",
-          desc: "4 Classic Choc Chip, 4 Funfetti & 4 Banana Pudding cookies—automatically unlocks FREE delivery!"
+          customizableMolten: 0,
+          fixedSummary: "4x Classic Choc Chip, 4x Funfetti, 4x Banana Pudding",
+          desc: "Fixed classic trio: 4 Classic Choc Chip, 4 Funfetti & 4 Banana Pudding cookies—unlocks FREE delivery!"
         }
       }
     },
@@ -1742,7 +1971,9 @@
           oldPrice: 225,
           savings: 10,
           weight: "600g • Save R10",
-          desc: "Half & half: 3 Molten-Stuffed cookies + 3 Signature Classics packed in our windowed gift box."
+          customizableMolten: 3,
+          lockedClassics: "1x Classic Choc Chip, 1x Funfetti, 1x Banana Pudding",
+          desc: "Includes 1 each of our 3 Classics + you choose any 3 Molten-Stuffed cookies!"
         },
         12: {
           sku: "The Mixed Box (12)",
@@ -1750,7 +1981,9 @@
           oldPrice: 450,
           savings: 30,
           weight: "1.2kg • Free Delivery",
-          desc: "Half & half: 6 Molten-Stuffed cookies + 6 Signature Classics—automatically unlocks FREE delivery!"
+          customizableMolten: 6,
+          lockedClassics: "2x Classic Choc Chip, 2x Funfetti, 2x Banana Pudding",
+          desc: "Includes 2 each of our 3 Classics + you choose any 6 Molten-Stuffed cookies—unlocks FREE delivery!"
         }
       }
     },
@@ -1766,7 +1999,9 @@
           oldPrice: 240,
           savings: 10,
           weight: "600g • Save R10",
-          desc: "6 loaded, gooey molten-centered signature cookies packed in our windowed gift box."
+          customizableMolten: 6,
+          lockedClassics: "",
+          desc: "Choose any 6 loaded, gooey molten-centered cookies from our full molten range."
         },
         12: {
           sku: "The Premium Box (12)",
@@ -1774,7 +2009,9 @@
           oldPrice: 480,
           savings: 30,
           weight: "1.2kg • Free Delivery",
-          desc: "12 loaded, gooey molten-centered signature cookies—automatically unlocks FREE delivery!"
+          customizableMolten: 12,
+          lockedClassics: "",
+          desc: "Choose any 12 loaded, gooey molten-centered cookies—automatically unlocks FREE delivery!"
         }
       }
     }
@@ -1905,8 +2142,9 @@
     }
   ];
 
-  // Lookup map of all purchasable SKUs
-  function getCatalogMap() {
+  const MOLTEN_PRODUCTS = SINGLE_PRODUCTS.filter(p => p.category === "molten");
+
+  function getBaseCatalogMap() {
     const map = {};
     BOX_GROUPS.forEach(group => {
       [6, 12].forEach(size => {
@@ -1914,27 +2152,333 @@
         const key = `${group.id}-${size}`;
         map[key] = {
           key,
+          baseKey: key,
+          groupId: group.id,
+          size,
           name: v.sku,
           price: v.price,
           savings: v.savings,
-          img: group.img
+          img: group.img,
+          flavorBreakdown: v.fixedSummary || ""
         };
       });
     });
     SINGLE_PRODUCTS.forEach(p => {
       map[p.id] = {
         key: p.id,
+        baseKey: p.id,
         name: p.name,
         price: p.price,
         savings: p.savings || 0,
-        img: p.img
+        img: p.img,
+        flavorBreakdown: ""
       };
     });
     return map;
   }
 
   let activeCategory = "all";
-  const cart = {}; // { skuKey: qty }
+  const cart = {};
+  const customCartMeta = {};
+  let customBoxCounter = 0;
+
+  // ==========================================
+  // PERSISTENCE (LOW-RAM PHONE TAB RECOVERY)
+  // ==========================================
+  function saveCartState() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.CART,
+        JSON.stringify({
+          cart,
+          customCartMeta,
+          customBoxCounter,
+          boxVariantState
+        })
+      );
+    } catch (e) {
+      // Ignore storage quota / private mode errors
+    }
+  }
+
+  function restoreCartState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.CART);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return;
+
+      if (parsed.boxVariantState && typeof parsed.boxVariantState === "object") {
+        Object.assign(boxVariantState, parsed.boxVariantState);
+      }
+
+      if (parsed.customCartMeta && typeof parsed.customCartMeta === "object") {
+        Object.assign(customCartMeta, parsed.customCartMeta);
+      }
+
+      if (parsed.cart && typeof parsed.cart === "object") {
+        const baseMap = getBaseCatalogMap();
+        Object.entries(parsed.cart).forEach(([k, qty]) => {
+          const cleanQty = Number(qty);
+          if (cleanQty > 0 && (baseMap[k] || customCartMeta[k])) {
+            cart[k] = cleanQty;
+          }
+        });
+      }
+
+      // Ensure counter stays above any restored custom keys
+      let maxId = Number(parsed.customBoxCounter) || 0;
+      Object.keys(customCartMeta).forEach(k => {
+        const parts = k.split("::");
+        if (parts[1]) {
+          const num = Number(parts[1]);
+          if (!Number.isNaN(num) && num > maxId) maxId = num;
+        }
+      });
+      customBoxCounter = maxId;
+    } catch (e) {
+      // Ignore malformed storage
+    }
+  }
+
+  function clearPersistedCart() {
+    try {
+      localStorage.removeItem(STORAGE_KEYS.CART);
+    } catch (e) {}
+  }
+
+  function saveCheckoutFormState() {
+    try {
+      const payload = {
+        custName: document.getElementById("custName").value,
+        custEmail: document.getElementById("custEmail").value,
+        custPhone: document.getElementById("custPhone").value,
+        custMethod: document.getElementById("custMethod").value,
+        custScheduleDate: document.getElementById("custScheduleDate").value,
+        custSuburb: document.getElementById("custSuburb").value,
+        custAddress: document.getElementById("custAddress").value,
+        custNotes: document.getElementById("custNotes").value
+      };
+      localStorage.setItem(STORAGE_KEYS.FORM, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function restoreCheckoutFormState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.FORM);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return;
+
+      if (saved.custName) document.getElementById("custName").value = saved.custName;
+      if (saved.custEmail) document.getElementById("custEmail").value = saved.custEmail;
+      if (saved.custPhone) document.getElementById("custPhone").value = saved.custPhone;
+      if (saved.custMethod) document.getElementById("custMethod").value = saved.custMethod;
+      if (saved.custSuburb) document.getElementById("custSuburb").value = saved.custSuburb;
+      if (saved.custAddress) document.getElementById("custAddress").value = saved.custAddress;
+      if (saved.custNotes) document.getElementById("custNotes").value = saved.custNotes;
+
+      // Populate date dropdown for restored fulfilment method first, then re-apply saved date if still valid
+      if (saved.custMethod) {
+        syncScheduleDropdown(saved.custMethod);
+        if (saved.custScheduleDate) {
+          const dateSel = document.getElementById("custScheduleDate");
+          if ([...dateSel.options].some(o => o.value === saved.custScheduleDate)) {
+            dateSel.value = saved.custScheduleDate;
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  function getCartItem(cartKey) {
+    if (customCartMeta[cartKey]) return customCartMeta[cartKey];
+    const baseMap = getBaseCatalogMap();
+    return baseMap[cartKey] || null;
+  }
+
+  function getGroupVariantCartCount(groupId, size) {
+    const prefix = `${groupId}-${size}`;
+    return Object.entries(cart).reduce((sum, [key, qty]) => {
+      if (key === prefix || key.startsWith(`${prefix}::`)) {
+        return sum + qty;
+      }
+      return sum;
+    }, 0);
+  }
+
+  // ==========================================
+  // BOX FLAVOR PICKER STATE & CONTROLS
+  // ==========================================
+  let activePicker = null;
+
+  function openBoxPicker(groupId, size) {
+    const group = BOX_GROUPS.find(g => g.id === groupId);
+    if (!group) return;
+    const variant = group.variants[size];
+    if (!variant || !variant.customizableMolten) return;
+
+    const counts = {};
+    MOLTEN_PRODUCTS.forEach(m => { counts[m.id] = 0; });
+
+    activePicker = {
+      groupId,
+      size,
+      requiredCount: variant.customizableMolten,
+      counts
+    };
+
+    document.getElementById("pickerTitle").textContent = `${variant.sku} — Choose Molten Flavours`;
+    document.getElementById("pickerSubtitle").textContent =
+      `Pick any ${variant.customizableMolten} molten cookies (duplicates allowed).`;
+
+    const lockedEl = document.getElementById("pickerLockedInfo");
+    if (variant.lockedClassics) {
+      lockedEl.style.display = "block";
+      lockedEl.innerHTML = `<strong>Included Classics:</strong> ${variant.lockedClassics}`;
+    } else {
+      lockedEl.style.display = "none";
+      lockedEl.innerHTML = "";
+    }
+
+    renderBoxPickerBody();
+    document.getElementById("boxPickerModal").classList.add("active");
+  }
+
+  function closeBoxPicker() {
+    document.getElementById("boxPickerModal").classList.remove("active");
+    activePicker = null;
+  }
+
+  function getPickerTotalSelected() {
+    if (!activePicker) return 0;
+    return Object.values(activePicker.counts).reduce((a, b) => a + b, 0);
+  }
+
+  function adjustPickerFlavor(moltenId, delta) {
+    if (!activePicker) return;
+    const currentTotal = getPickerTotalSelected();
+    const currentVal = activePicker.counts[moltenId] || 0;
+
+    if (delta > 0 && currentTotal >= activePicker.requiredCount) return;
+    if (delta < 0 && currentVal <= 0) return;
+
+    activePicker.counts[moltenId] = currentVal + delta;
+    renderBoxPickerBody();
+  }
+
+  function autoFillPopularMolten() {
+    if (!activePicker) return;
+    MOLTEN_PRODUCTS.forEach(m => { activePicker.counts[m.id] = 0; });
+
+    const popularOrder = [
+      "velvet-crush",
+      "cookies-and-cream",
+      "triple-chocolate",
+      "the-smore",
+      "midnight-espresso",
+      "nuttycrust-heart",
+      "monster-cookie"
+    ];
+
+    for (let i = 0; i < activePicker.requiredCount; i++) {
+      const pickId = popularOrder[i % popularOrder.length];
+      activePicker.counts[pickId] = (activePicker.counts[pickId] || 0) + 1;
+    }
+
+    renderBoxPickerBody();
+  }
+
+  function renderBoxPickerBody() {
+    if (!activePicker) return;
+    const total = getPickerTotalSelected();
+    const req = activePicker.requiredCount;
+    const remaining = req - total;
+    const isComplete = total === req;
+
+    const pill = document.getElementById("pickerCountPill");
+    pill.textContent = `${total} / ${req} Molten Selected`;
+    pill.classList.toggle("complete", isComplete);
+
+    const listEl = document.getElementById("pickerFlavorList");
+    listEl.innerHTML = MOLTEN_PRODUCTS.map(m => {
+      const qty = activePicker.counts[m.id] || 0;
+      const plusDisabled = total >= req ? "disabled style='opacity:0.4; cursor:not-allowed;'" : "";
+      const minusDisabled = qty <= 0 ? "disabled style='opacity:0.4; cursor:not-allowed;'" : "";
+
+      return `
+        <div class="flavor-pick-row">
+          <div class="flavor-pick-info">
+            <img src="${m.img}" alt="${m.name}" />
+            <div>
+              <div class="flavor-pick-name">${m.name}</div>
+              <div class="flavor-pick-sub">${m.desc}</div>
+            </div>
+          </div>
+          <div class="qty-control" style="flex-shrink:0;">
+            <button type="button" class="qty-btn" ${minusDisabled} onclick="adjustPickerFlavor('${m.id}', -1)">−</button>
+            <span class="qty-num">${qty}</span>
+            <button type="button" class="qty-btn plus" ${plusDisabled} onclick="adjustPickerFlavor('${m.id}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const group = BOX_GROUPS.find(g => g.id === activePicker.groupId);
+    const variant = group.variants[activePicker.size];
+    const confirmBtn = document.getElementById("confirmBoxPickerBtn");
+    confirmBtn.disabled = !isComplete;
+    confirmBtn.innerHTML = isComplete
+      ? `<i class="fa-solid fa-bag-shopping"></i> Add ${variant.sku} to Box — R${variant.price}`
+      : `Select ${remaining} More Molten Flavour${remaining === 1 ? "" : "s"}`;
+  }
+
+  function confirmBoxPicker() {
+    if (!activePicker) return;
+    const total = getPickerTotalSelected();
+    if (total !== activePicker.requiredCount) return;
+
+    const group = BOX_GROUPS.find(g => g.id === activePicker.groupId);
+    const variant = group.variants[activePicker.size];
+
+    const selectedMoltenParts = MOLTEN_PRODUCTS
+      .filter(m => (activePicker.counts[m.id] || 0) > 0)
+      .map(m => `${activePicker.counts[m.id]}x ${m.name}`);
+
+    const breakdownText = variant.lockedClassics
+      ? `Classics: ${variant.lockedClassics} | Molten: ${selectedMoltenParts.join(", ")}`
+      : `Molten: ${selectedMoltenParts.join(", ")}`;
+
+    const existingMatchingKey = Object.keys(customCartMeta).find(k =>
+      customCartMeta[k].baseKey === `${group.id}-${activePicker.size}` &&
+      customCartMeta[k].flavorBreakdown === breakdownText &&
+      cart[k] > 0
+    );
+
+    if (existingMatchingKey) {
+      cart[existingMatchingKey] += 1;
+    } else {
+      customBoxCounter += 1;
+      const customKey = `${group.id}-${activePicker.size}::${customBoxCounter}`;
+      customCartMeta[customKey] = {
+        key: customKey,
+        baseKey: `${group.id}-${activePicker.size}`,
+        groupId: group.id,
+        size: activePicker.size,
+        name: variant.sku,
+        price: variant.price,
+        savings: variant.savings,
+        img: group.img,
+        flavorBreakdown: breakdownText
+      };
+      cart[customKey] = 1;
+    }
+
+    saveCartState();
+    closeBoxPicker();
+    renderProducts();
+    updateCartUI();
+  }
 
   // ==========================================
   // NAVIGATION & FILTERING
@@ -1965,6 +2509,7 @@
 
   function setBoxVariant(groupId, size) {
     boxVariantState[groupId] = size;
+    saveCartState();
     renderProducts();
   }
 
@@ -1986,15 +2531,28 @@
         if (!matchSearch) return;
 
         const skuKey = `${group.id}-${size}`;
-        const qty = cart[skuKey] || 0;
+        const isCustomizable = v.customizableMolten > 0;
+        const inCartCount = getGroupVariantCartCount(group.id, size);
 
-        const actionHtml = qty > 0
-          ? `<div class="qty-control">
-               <button type="button" class="qty-btn" onclick="changeQty('${skuKey}', -1)">−</button>
-               <span class="qty-num">${qty}</span>
-               <button type="button" class="qty-btn plus" onclick="changeQty('${skuKey}', 1)">+</button>
-             </div>`
-          : `<button type="button" class="btn-add" onclick="changeQty('${skuKey}', 1)">+ Add Box</button>`;
+        let actionHtml = "";
+        if (isCustomizable) {
+          actionHtml = `<button type="button" class="btn-add pick-btn" onclick="openBoxPicker('${group.id}', ${size})">
+            <i class="fa-solid fa-sliders"></i> ${inCartCount > 0 ? "Add Another" : `Pick ${v.customizableMolten} Molten`}
+          </button>`;
+        } else {
+          const qty = cart[skuKey] || 0;
+          actionHtml = qty > 0
+            ? `<div class="qty-control">
+                 <button type="button" class="qty-btn" onclick="changeQty('${skuKey}', -1)">−</button>
+                 <span class="qty-num">${qty}</span>
+                 <button type="button" class="qty-btn plus" onclick="changeQty('${skuKey}', 1)">+</button>
+               </div>`
+            : `<button type="button" class="btn-add" onclick="changeQty('${skuKey}', 1)">+ Add Box</button>`;
+        }
+
+        const inCartPill = (isCustomizable && inCartCount > 0)
+          ? `<div class="box-in-cart-badge"><i class="fa-solid fa-circle-check"></i> ${inCartCount} in your box</div>`
+          : "";
 
         const card = document.createElement("div");
         card.className = "cookie-card";
@@ -2009,6 +2567,7 @@
             <div>
               <h3 class="cookie-title">${group.name}</h3>
               <p class="cookie-desc">${v.desc}</p>
+              ${inCartPill}
               <div class="variant-toggle">
                 <button type="button" class="variant-btn ${size === 6 ? 'active' : ''}" onclick="setBoxVariant('${group.id}', 6)">
                   6-Pack (R${group.variants[6].price})
@@ -2084,12 +2643,10 @@
     const todayStart = new Date(sast);
     todayStart.setHours(0, 0, 0, 0);
 
-    // Start of current week (Monday) to label "This Week", "Next Week", "Week After Next", etc.
     const daysSinceMonday = (day + 6) % 7;
     const currentWeekMonday = new Date(todayStart);
     currentWeekMonday.setDate(todayStart.getDate() - daysSinceMonday);
 
-    // Determine earliest valid date respecting SAST order cutoffs
     const earliest = new Date(todayStart);
     if (methodValue === "pickup_constantia") {
       let daysUntilSunday = (7 - day) % 7;
@@ -2112,7 +2669,6 @@
     const allowedDays = methodValue === "pickup_constantia" ? [0] : [2, 4];
     const slots = [];
 
-    // Generate all valid slots across 4 weeks (28 days) starting from earliest valid date
     for (let offset = 0; offset < 28; offset++) {
       const candidate = new Date(earliest);
       candidate.setDate(earliest.getDate() + offset);
@@ -2123,7 +2679,6 @@
       const dd = String(candidate.getDate()).padStart(2, "0");
       const iso = `${yyyy}-${mm}-${dd}`;
 
-      // Matches Baking Prep sheet & Brevo receipt format: "Tuesday, December 1, 2026"
       const readable = candidate.toLocaleDateString("en-US", {
         weekday: "long",
         month: "long",
@@ -2170,7 +2725,6 @@
       .map(s => `<option value="${s.iso}" data-readable="${s.readable}">${s.label}</option>`)
       .join("");
 
-    // Preserve customer's chosen date if still valid under the selected method (e.g. Tafelsig <-> Delivery)
     if (previousIso && slots.some(s => s.iso === previousIso)) {
       dateSel.value = previousIso;
     }
@@ -2190,34 +2744,59 @@
   }
 
   // ==========================================
-  // SUBURB-VS-STREET CROSS-CHECK WATCHDOG
+  // TWO-WAY SUBURB WATCHDOG & RESTRICTED-ZONE BLOCKER
   // ==========================================
+  const RESTRICTED_DELIVERY_KEYS = [
+    "philippi",
+    "phillipi",
+    "browns farm",
+    "brown's farm",
+    "samora machel",
+    "crossroads",
+    "nyanga",
+    "gugulethu",
+    "khayelitsha",
+    "hanover park",
+    "manenberg",
+    "7781",
+    "7750",
+    "7784"
+  ];
+
   const SUBURB_WATCHDOG = [
-    // Zone 3 (R150)
+    // Zone 1 (R75) — Two-way compatible (also lowers fee back to R75 if a higher zone was chosen)
+    {
+      targetValue: "Mitchells Plain (Beacon Valley / Eastridge / Lentegeur / Portlands / Rocklands / Westridge / Woodlands)",
+      zoneName: "Zone 1",
+      fee: 75,
+      keys: ["mitchells plain", "mitchell's plain", "beacon valley", "eastridge", "lentegeur", "portlands", "rocklands", "westridge", "woodlands", "7785"]
+    },
+    {
+      targetValue: "Strandfontein / Colorado / Weltevreden Valley",
+      zoneName: "Zone 1",
+      fee: 75,
+      keys: ["strandfontein", "colorado", "weltevreden", "7798"]
+    },
+    // Zone 2 (R115 — ~10–20 km corridor)
+    { targetValue: "Grassy Park / Lotus River / Zeekoevlei / Pelican Park", zoneName: "Zone 2", fee: 115, keys: ["grassy park", "lotus river", "zeekoevlei", "pelican park", "7941"] },
+    { targetValue: "Diep River / Retreat / Steenberg / Muizenberg / Kalk Bay / Fish Hoek", zoneName: "Zone 2", fee: 115, keys: ["diep river", "retreat", "steenberg", "muizenberg", "kalk bay", "fish hoek", "7975"] },
+    { targetValue: "Athlone / Crawford / Rylands / Gatesville / Hatfield", zoneName: "Zone 2", fee: 115, keys: ["athlone", "crawford", "rylands", "gatesville", "hatfield", "7764"] },
+    { targetValue: "Lansdowne / Kenwyn / Wetton / Ottery", zoneName: "Zone 2", fee: 115, keys: ["lansdowne", "kenwyn", "wetton", "ottery", "7780"] },
+    { targetValue: "Claremont / Kenilworth / Wynberg / Plumstead", zoneName: "Zone 2", fee: 115, keys: ["claremont", "kenilworth", "wynberg", "plumstead", "7708", "7800"] },
+    { targetValue: "Constantia / Bishopscourt / Tokai / Bergvliet / Meadowridge", zoneName: "Zone 2", fee: 115, keys: ["constantia", "bishopscourt", "tokai", "bergvliet", "meadowridge", "7806", "7945"] },
+    // Zone 3 (R150 — ~20–38+ km corridor)
+    { targetValue: "Rondebosch / Rosebank / Mowbray / Newlands", zoneName: "Zone 3", fee: 150, keys: ["rondebosch", "rosebank", "mowbray", "newlands", "7700"] },
+    { targetValue: "Pinelands / Thornton / Maitland / Kensington", zoneName: "Zone 3", fee: 150, keys: ["pinelands", "thornton", "maitland", "kensington", "7405"] },
+    { targetValue: "Goodwood / Edgemead / Monte Vista / Plattekloof / Panorama", zoneName: "Zone 3", fee: 150, keys: ["goodwood", "edgemead", "monte vista", "plattekloof", "panorama", "7460"] },
+    { targetValue: "Parow / Bellville / Durbanville / Brackenfell / Kuils River", zoneName: "Zone 3", fee: 150, keys: ["parow", "bellville", "durbanville", "brackenfell", "kuils river", "kuilsriver", "7500", "7530", "7550", "7560", "7580"] },
     { targetValue: "Observatory / Salt River / Woodstock", zoneName: "Zone 3", fee: 150, keys: ["observatory", "salt river", "woodstock", "7925"] },
     { targetValue: "Cape Town CBD / Gardens / Tamboerskloof / Oranjezicht / Vredehoek", zoneName: "Zone 3", fee: 150, keys: ["cape town cbd", "city bowl", "gardens", "tamboerskloof", "oranjezicht", "vredehoek", "8000", "8001"] },
     { targetValue: "Green Point / Sea Point / Three Anchor Bay / Mouille Point / Fresnaye", zoneName: "Zone 3", fee: 150, keys: ["green point", "sea point", "three anchor bay", "mouille point", "fresnaye", "8005", "8051"] },
     { targetValue: "Bantry Bay / Clifton / Camps Bay / Bakoven / Hout Bay", zoneName: "Zone 3", fee: 150, keys: ["bantry bay", "clifton", "camps bay", "bakoven", "llandudno", "hout bay", "8040", "8060"] },
-    { targetValue: "Century City / Milnerton / Table View / Blouberg / Parklands / Sunningdale", zoneName: "Zone 3", fee: 150, keys: ["century city", "milnerton", "table view", "blouberg", "parklands", "sunningdale", "7441", "7439"] },
-    // Zone 2 (R115)
-    { targetValue: "Athlone / Crawford / Rylands / Gatesville / Hatfield", zoneName: "Zone 2", fee: 115, keys: ["athlone", "crawford", "rylands", "gatesville", "hatfield", "7764"] },
-    { targetValue: "Lansdowne / Kenwyn / Wetton / Ottery", zoneName: "Zone 2", fee: 115, keys: ["lansdowne", "kenwyn", "wetton", "ottery", "7780"] },
-    { targetValue: "Grassy Park / Lotus River / Zeekoevlei / Pelican Park", zoneName: "Zone 2", fee: 115, keys: ["grassy park", "lotus river", "zeekoevlei", "pelican park", "7941"] },
-    { targetValue: "Rondebosch / Rosebank / Mowbray / Newlands", zoneName: "Zone 2", fee: 115, keys: ["rondebosch", "rosebank", "mowbray", "newlands", "7700"] },
-    { targetValue: "Claremont / Kenilworth / Wynberg / Plumstead", zoneName: "Zone 2", fee: 115, keys: ["claremont", "kenilworth", "wynberg", "plumstead", "7708", "7800"] },
-    { targetValue: "Constantia / Bishopscourt / Tokai / Bergvliet / Meadowridge", zoneName: "Zone 2", fee: 115, keys: ["constantia", "bishopscourt", "tokai", "bergvliet", "meadowridge", "7806", "7945"] },
-    { targetValue: "Diep River / Retreat / Steenberg / Muizenberg / Kalk Bay / Fish Hoek", zoneName: "Zone 2", fee: 115, keys: ["diep river", "retreat", "steenberg", "muizenberg", "kalk bay", "fish hoek", "7975"] },
-    { targetValue: "Pinelands / Thornton / Maitland / Kensington", zoneName: "Zone 2", fee: 115, keys: ["pinelands", "thornton", "maitland", "kensington", "7405"] },
-    { targetValue: "Goodwood / Edgemead / Monte Vista / Plattekloof / Panorama", zoneName: "Zone 2", fee: 115, keys: ["goodwood", "edgemead", "monte vista", "plattekloof", "panorama", "7460"] },
-    { targetValue: "Parow / Bellville / Durbanville / Brackenfell / Kuils River", zoneName: "Zone 2", fee: 115, keys: ["parow", "bellville", "durbanville", "brackenfell", "kuils river", "kuilsriver", "7500", "7530", "7550", "7560", "7580"] }
+    { targetValue: "Century City / Milnerton / Table View / Blouberg / Parklands / Sunningdale", zoneName: "Zone 3", fee: 150, keys: ["century city", "milnerton", "table view", "blouberg", "parklands", "sunningdale", "7441", "7439"] }
   ];
 
-  function onSuburbChange() {
-    checkAddressMismatch();
-    updateCartUI();
-  }
-
-  function checkAddressMismatch() {
+  function evaluateAddressStatus() {
     const sel = document.getElementById("custMethod");
     const suburbSel = document.getElementById("custSuburb");
     const addrInput = document.getElementById("custAddress");
@@ -2226,14 +2805,32 @@
     if (sel.value !== "delivery") {
       if (alertBox) {
         alertBox.style.display = "none";
+        alertBox.classList.remove("restricted");
         alertBox.innerHTML = "";
       }
-      return;
+      return { blocked: false, updatedSuburb: false };
     }
 
     const streetText = (addrInput.value || "").toLowerCase().trim();
-    const currentOpt = suburbSel.options[suburbSel.selectedIndex];
-    const currentFee = Number(currentOpt.getAttribute("data-fee")) || 0;
+    if (!streetText) {
+      if (alertBox) {
+        alertBox.style.display = "none";
+        alertBox.classList.remove("restricted");
+        alertBox.innerHTML = "";
+      }
+      return { blocked: false, updatedSuburb: false };
+    }
+
+    // Check restricted / non-serviceable areas first
+    const isRestricted = RESTRICTED_DELIVERY_KEYS.some(k => streetText.includes(k));
+    if (isRestricted) {
+      if (alertBox) {
+        alertBox.style.display = "block";
+        alertBox.classList.add("restricted");
+        alertBox.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Doorstep courier delivery is unfortunately not available for this area. Please select <strong>Pickup — Mitchells Plain (Free)</strong> or <strong>Constantia Sunday Market Pickup (Free)</strong> above.`;
+      }
+      return { blocked: true, updatedSuburb: false };
+    }
 
     let detected = null;
     for (const entry of SUBURB_WATCHDOG) {
@@ -2243,57 +2840,93 @@
       }
     }
 
-    if (detected && detected.fee > currentFee) {
+    if (detected && detected.targetValue !== suburbSel.value) {
       suburbSel.value = detected.targetValue;
-      updateCartUI();
       if (alertBox) {
         alertBox.style.display = "block";
-        alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Suburb mismatch detected — we automatically updated your delivery area to <strong>${detected.targetValue} (${detected.zoneName} – R${detected.fee})</strong> to match your street address.`;
+        alertBox.classList.remove("restricted");
+        alertBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> Delivery area updated to <strong>${detected.targetValue} (${detected.zoneName} – R${detected.fee})</strong> to match your street address.`;
       }
-    } else if (!detected && alertBox) {
+      return { blocked: false, updatedSuburb: true };
+    }
+
+    if (!detected && alertBox) {
       alertBox.style.display = "none";
+      alertBox.classList.remove("restricted");
       alertBox.innerHTML = "";
     }
+
+    return { blocked: false, updatedSuburb: false };
+  }
+
+  function onMethodChange() {
+    updateCartUI();
+    saveCheckoutFormState();
+  }
+
+  function onScheduleDateChange() {
+    updateCartUI();
+    saveCheckoutFormState();
+  }
+
+  function onSuburbChange() {
+    evaluateAddressStatus();
+    updateCartUI();
+    saveCheckoutFormState();
+  }
+
+  function onAddressInput() {
+    evaluateAddressStatus();
+    updateCartUI();
+    saveCheckoutFormState();
   }
 
   // ==========================================
   // CART & DELIVERY CALCULATION
   // ==========================================
-  function changeQty(skuKey, delta) {
-    cart[skuKey] = Math.max(0, (cart[skuKey] || 0) + delta);
-    if (cart[skuKey] === 0) delete cart[skuKey];
+  function changeQty(cartKey, delta) {
+    cart[cartKey] = Math.max(0, (cart[cartKey] || 0) + delta);
+    if (cart[cartKey] === 0) {
+      delete cart[cartKey];
+      delete customCartMeta[cartKey];
+    }
+    saveCartState();
     renderProducts();
     updateCartUI();
   }
 
   function updateCartUI() {
-    const catalog = getCatalogMap();
     let count = 0;
     let subtotal = 0;
     let totalSavings = 0;
     let listHtml = "";
 
-    Object.entries(cart).forEach(([skuKey, qty]) => {
-      const item = catalog[skuKey];
+    Object.entries(cart).forEach(([cartKey, qty]) => {
+      const item = getCartItem(cartKey);
       if (!item) return;
       const line = item.price * qty;
       count += qty;
       subtotal += line;
       totalSavings += (item.savings || 0) * qty;
 
+      const breakdownHtml = item.flavorBreakdown
+        ? `<div style="font-size:0.72rem; color:var(--espresso-soft); margin-top:2px; line-height:1.35;">${item.flavorBreakdown}</div>`
+        : "";
+
       listHtml += `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px dashed var(--border);">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <img src="${item.img}" alt="${item.name}" style="width:46px; height:46px; border-radius:10px; object-fit:cover;" />
-            <div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px dashed var(--border);">
+          <div style="display:flex; align-items:flex-start; gap:10px; min-width:0;">
+            <img src="${item.img}" alt="${item.name}" style="width:44px; height:44px; border-radius:10px; object-fit:cover; flex-shrink:0;" />
+            <div style="min-width:0;">
               <strong style="font-size:0.88rem; display:block;">${item.name}</strong>
-              <span style="font-size:0.76rem; color:var(--muted);">R${item.price} × ${qty}</span>
+              <span style="font-size:0.75rem; color:var(--muted);">R${item.price} × ${qty}</span>
+              ${breakdownHtml}
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <strong style="font-size:0.9rem;">R${line}</strong>
-            <button type="button" onclick="changeQty('${skuKey}', -1)" style="border:none; background:var(--bg-alt); width:26px; height:26px; border-radius:50%; cursor:pointer; font-weight:800;">−</button>
-            <button type="button" onclick="changeQty('${skuKey}', 1)" style="border:none; background:var(--caramel); color:#fff; width:26px; height:26px; border-radius:50%; cursor:pointer; font-weight:800;">+</button>
+          <div style="display:flex; align-items:center; gap:7px; flex-shrink:0;">
+            <strong style="font-size:0.88rem;">R${line}</strong>
+            <button type="button" onclick="changeQty('${cartKey}', -1)" style="border:none; background:var(--bg-alt); width:26px; height:26px; border-radius:50%; cursor:pointer; font-weight:800;">−</button>
+            <button type="button" onclick="changeQty('${cartKey}', 1)" style="border:none; background:var(--caramel); color:#fff; width:26px; height:26px; border-radius:50%; cursor:pointer; font-weight:800;">+</button>
           </div>
         </div>`;
     });
@@ -2314,6 +2947,8 @@
     suburbSel.required = isDelivery;
     addrField.style.display = isDelivery ? "block" : "none";
     addrInput.required = isDelivery;
+
+    const addrStatus = evaluateAddressStatus();
 
     const sched = syncScheduleDropdown(sel.value);
     document.getElementById("scheduledDateBadge").textContent = `Selected Date: ${sched.readable}`;
@@ -2345,7 +2980,9 @@
 
     let deliveryLineText = "FREE (Pickup)";
     if (isDelivery) {
-      if (!suburbSel.value) {
+      if (addrStatus.blocked) {
+        deliveryLineText = "Area not serviced";
+      } else if (!suburbSel.value) {
         deliveryLineText = "Select suburb above";
       } else if (isFreeUnlocked) {
         deliveryLineText = "FREE (R300+ Order)";
@@ -2367,8 +3004,15 @@
 
     const payBtn = document.getElementById("payNowBtn");
     const payBtnText = document.getElementById("payBtnText");
-    payBtn.disabled = count === 0;
-    payBtnText.textContent = count > 0 ? `Pay R${grandTotal.toFixed(2)} Securely` : "Add Items to Checkout";
+    payBtn.disabled = count === 0 || addrStatus.blocked;
+
+    if (count === 0) {
+      payBtnText.textContent = "Add Items to Checkout";
+    } else if (addrStatus.blocked) {
+      payBtnText.textContent = "Select Pickup or Covered Area";
+    } else {
+      payBtnText.textContent = `Pay R${grandTotal.toFixed(2)} Securely`;
+    }
 
     const methodSummary = isDelivery
       ? `Uber Delivery (${suburbSel.value})`
@@ -2380,6 +3024,7 @@
       shippingFee,
       grandTotal,
       isDelivery,
+      isBlocked: addrStatus.blocked,
       methodText: methodSummary,
       scheduledIso: sched.iso,
       scheduledReadable: sched.readable
@@ -2406,11 +3051,9 @@
   // ==========================================
   document.getElementById("checkoutForm").addEventListener("submit", function(e) {
     e.preventDefault();
-    checkAddressMismatch();
     const totals = updateCartUI();
-    if (totals.count === 0) return;
+    if (totals.count === 0 || totals.isBlocked) return;
 
-    const catalog = getCatalogMap();
     const custName = document.getElementById("custName").value.trim();
     const custEmail = document.getElementById("custEmail").value.trim();
     const custPhone = document.getElementById("custPhone").value.trim();
@@ -2418,8 +3061,14 @@
     const custNotes = document.getElementById("custNotes").value.trim();
 
     const orderNumber = `TLB-${Date.now().toString().slice(-6)}`;
-    const itemsOrdered = Object.entries(cart).map(([skuKey, qty]) => {
-      const item = catalog[skuKey];
+    const boxSummaries = [];
+
+    const itemsOrdered = Object.entries(cart).map(([cartKey, qty]) => {
+      const item = getCartItem(cartKey);
+      if (item.flavorBreakdown) {
+        boxSummaries.push(`${qty} x ${item.name} [${item.flavorBreakdown}]`);
+        return `${qty} x ${item.name} (${item.flavorBreakdown})`;
+      }
       return `${qty} x ${item.name}`;
     }).join("\n");
 
@@ -2427,7 +3076,11 @@
     const deliveryCollection = totals.isDelivery
       ? `${totals.methodText} — ${custAddress}`
       : totals.methodText;
-    const flavorsNotes = custNotes || "Standard Assortment";
+
+    const notesParts = [];
+    if (boxSummaries.length > 0) notesParts.push(boxSummaries.join(" | "));
+    if (custNotes) notesParts.push(`Note: ${custNotes}`);
+    const flavorsNotes = notesParts.length > 0 ? notesParts.join(" — ") : "Standard Assortment";
 
     const paystack = new PaystackPop();
     paystack.checkout({
@@ -2475,6 +3128,11 @@
         document.getElementById("modalEmailLink").href = `mailto:orders@thelittlebake.co.za?subject=${mailSubject}&body=${mailBody}`;
 
         Object.keys(cart).forEach(k => delete cart[k]);
+        Object.keys(customCartMeta).forEach(k => delete customCartMeta[k]);
+        clearPersistedCart();
+        document.getElementById("custNotes").value = "";
+        saveCheckoutFormState();
+
         renderProducts();
         updateCartUI();
         closeDrawer();
@@ -2550,7 +3208,9 @@
     }
   }
 
-  // Initialize Storefront
+  // Initialize Storefront (Restoring saved cart & form fields if tab reloaded)
+  restoreCartState();
+  restoreCheckoutFormState();
   renderProducts();
   updateCartUI();
   loadLiveGoogleReviews();
